@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "493118261962",
+    "project_id": "visualizacionalarmastfg2026",
+    "storage_bucket": "visualizacionalarmastfg2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493118261962:android:5e613320c35ca88384c233",
+        "android_client_info": {
+          "package_name": "com.example.app_movil_tfg_v1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyArMkz5Qr-6pxq0zL2YBZtuwYc-A2NDPfU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

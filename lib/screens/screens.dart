@@ -1,0 +1,12 @@
+export 'package:app_movil_tfg_v1/screens/lista_archivos_screen.dart';
+export 'package:app_movil_tfg_v1/screens/crear_archivo_screen.dart';
+export 'package:app_movil_tfg_v1/screens/ajustes_screen.dart';
+export 'package:app_movil_tfg_v1/screens/principal_screen.dart';
+export 'package:app_movil_tfg_v1/screens/alarmas_screen.dart';
+export 'package:app_movil_tfg_v1/screens/graficos_screen.dart';
+export 'package:app_movil_tfg_v1/screens/grafico_diario_screen.dart';
+export 'package:app_movil_tfg_v1/screens/grafico_semanal_screen.dart';
+export 'package:app_movil_tfg_v1/screens/grafico_mensual_screen.dart';
+export 'package:app_movil_tfg_v1/screens/grafico_anual_screen.dart';
+export 'package:app_movil_tfg_v1/screens/grafico_total_screen.dart';
+export 'package:app_movil_tfg_v1/screens/login_screen.dart';
