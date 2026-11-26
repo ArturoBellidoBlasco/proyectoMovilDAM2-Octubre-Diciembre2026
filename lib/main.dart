@@ -1,11 +1,3 @@
-<<<<<<< HEAD
-import 'package:app_movil_tfg_v1/provider/theme_provider.dart';
-import 'package:app_movil_tfg_v1/screens/screens.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-void main() {
-=======
 import 'package:app_movil_tfg_v1/firebase_options.dart';
 import 'package:app_movil_tfg_v1/provider/theme_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -18,7 +10,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
->>>>>>> 988a545 (Solo faltan graficos)
   runApp(
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
@@ -30,11 +21,6 @@ Future<void> main() async {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
-<<<<<<< HEAD
-  @override
-  Widget build(BuildContext context) {
-    final providerTema = Provider.of<ThemeProvider>(context);
-=======
   /*static ThemeData _buildTheme(Brightness brightness) {
     return ThemeData(
       useMaterial3: true,
@@ -50,27 +36,18 @@ class MainApp extends StatelessWidget {
     final themeMode = context.select<ThemeProvider, ThemeMode>(
       (provider) => provider.themeMode,
     );
->>>>>>> 988a545 (Solo faltan graficos)
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Visualización de Alarmas Prensa',
       routes: {
         '/': (context) => const LoginScreen(),
-<<<<<<< HEAD
-        'inicio':(context) => const PrincipalScreen(),
-        'alarmas': (context) => const AlarmasScreen(),
-        'graficos': (context) => const GraficosScreen(),
-        'login': (context) => const LoginScreen(),
-      },
-=======
         'login': (context) => const LoginScreen(),
         'inicio': (context) => const PrincipalScreen(),
         'alarmas': (context) => const AlarmasScreen(),
         'graficos': (context) => const GraficosScreen(),
       },
 
->>>>>>> 988a545 (Solo faltan graficos)
       theme: ThemeData(
         useMaterial3: true,
 
@@ -198,11 +175,7 @@ class MainApp extends StatelessWidget {
           elevation: 2,
         ),
       ),
-<<<<<<< HEAD
-      themeMode: providerTema.esModoOscuro ? ThemeMode.dark : ThemeMode.light,    
-=======
       themeMode: themeMode,
->>>>>>> 988a545 (Solo faltan graficos)
     );
   }
 }

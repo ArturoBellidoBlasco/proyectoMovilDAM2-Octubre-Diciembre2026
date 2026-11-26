@@ -1,18 +1,3 @@
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-
-class ThemeProvider extends ChangeNotifier {
-  bool _esModoOscuro = false;
-
-  bool get esModoOscuro => _esModoOscuro;
-
-  void alternarTema(bool valor) {
-    _esModoOscuro = valor;
-    notifyListeners();
-  }
-}
-=======
-
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -92,4 +77,3 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 }
->>>>>>> 988a545 (Solo faltan graficos)

@@ -1,9 +1,5 @@
 import 'package:app_movil_tfg_v1/screens/screens.dart';
-<<<<<<< HEAD
-import 'package:flutter/material.dart'; 
-=======
 import 'package:material_ui/material_ui.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 
 class GraficosScreen extends StatefulWidget {
   const GraficosScreen({super.key});

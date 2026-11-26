@@ -1,11 +1,7 @@
 import 'dart:math';
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-=======
 import 'package:material_ui/material_ui.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 import 'package:fl_chart/fl_chart.dart';
 
 import 'dart:ui' as ui;
@@ -66,11 +62,7 @@ class _GraficoMensualScreenState extends State<GraficoMensualScreen> {
         random.nextInt(150) + 1,
         (index) => AlarmaModelo(
           fecha: "${dia + 1}/11/2026",
-<<<<<<< HEAD
-          hora: Duration(
-=======
           horaD: Duration(
->>>>>>> 988a545 (Solo faltan graficos)
             hours: random.nextInt(24),
             minutes: random.nextInt(60),
           ),

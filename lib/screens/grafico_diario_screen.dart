@@ -2,11 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-=======
 import 'package:material_ui/material_ui.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 import 'dart:ui' as ui;
 
 import 'package:share_plus/share_plus.dart';
@@ -61,11 +57,7 @@ class _GraficoDiarioScreenState extends State<GraficoDiarioScreen> {
       100,
       (index) => AlarmaModelo(
         fecha: "01/01/2000",
-<<<<<<< HEAD
-        hora: Duration.zero,
-=======
         horaD: Duration.zero,
->>>>>>> 988a545 (Solo faltan graficos)
         tipo: "Entrada",
         descripcion: "Alarma número ${random.nextInt(20) + 1}",
       ),

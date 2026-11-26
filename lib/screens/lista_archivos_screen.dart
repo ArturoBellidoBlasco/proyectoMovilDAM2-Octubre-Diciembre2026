@@ -1,67 +1,15 @@
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-
-class ListaArchivosScreen extends StatefulWidget {
-  final String usuario;
-  const new({super.key, required this.usuario});
-=======
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListaArchivosScreen extends StatefulWidget {
   const ListaArchivosScreen({super.key});
->>>>>>> 988a545 (Solo faltan graficos)
 
   @override
   State<ListaArchivosScreen> createState() => _ListaArchivosScreenState();
 }
 
 class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
-<<<<<<< HEAD
-  //TODO: TRAER FICHEROS DEL FIREBASE
-  int numArchivos = 100;
-  String nombreArchivo = "Archivoooo";
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        //elevation: 2,
-        //backgroundColor: const Color.fromARGB(255, 247, 168, 168),
-        title: Text("Lista de archivos"),
-        centerTitle: true,
-      ),
-      body: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: SearchBar(
-                onSubmitted: (value) {
-                  //TODO: BUSCAR EN LA LISTA
-                },
-                hintText: "Buscar archivo",
-                leading: Icon(Icons.search),
-              ),
-            ),
-            Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 10.0,
-                  mainAxisSpacing: 10.0,
-                  childAspectRatio: 4.0,
-                ),
-                itemCount: numArchivos,
-                itemBuilder: (BuildContext context, int index) {
-                  return Expanded(
-                    child: GestureDetector(
-=======
   final TextEditingController buscadorController = TextEditingController();
 
   String filtro = '';
@@ -281,7 +229,6 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                     final nombreArchivo = archivos[index];
 
                     return GestureDetector(
->>>>>>> 988a545 (Solo faltan graficos)
                       onTap: () {
                         Navigator.pushNamed(
                           context,
@@ -289,26 +236,6 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                           arguments: nombreArchivo,
                         );
                       },
-<<<<<<< HEAD
-                      child: Card(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 26.0),
-                          child: Row(
-                            spacing: 4,
-                            children: [
-                              Icon(Icons.file_present_outlined),
-                              Text(
-                                "$nombreArchivo $index",
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              if (widget.usuario != "Invitado" && widget.usuario != "Normal")//TODO: El usuario será una cosa y los permisos otra
-                                (IconButton(
-                                  onPressed: () {
-                                    //TODO: Eliminar objeto de la lista
-                                  },
-                                  icon: Icon(Icons.delete, color: Colors.red),
-                                )),
-=======
 
                       child: Card(
                         child: Padding(
@@ -348,20 +275,10 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                                     color: Colors.red,
                                   ),
                                 ),
->>>>>>> 988a545 (Solo faltan graficos)
                             ],
                           ),
                         ),
                       ),
-<<<<<<< HEAD
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-=======
                     );
                   },
                 );
@@ -369,7 +286,6 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
             ),
           ),
         ],
->>>>>>> 988a545 (Solo faltan graficos)
       ),
     );
   }

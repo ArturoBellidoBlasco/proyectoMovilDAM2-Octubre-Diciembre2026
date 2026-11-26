@@ -1,11 +1,7 @@
 import 'dart:math';
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-=======
 import 'package:material_ui/material_ui.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 import 'package:fl_chart/fl_chart.dart';
 
 import 'dart:ui' as ui;
@@ -66,11 +62,7 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
         random.nextInt(150) + 1,
         (index) => AlarmaModelo(
           fecha: "${dia + 1}/11/2026",
-<<<<<<< HEAD
-          hora: Duration(
-=======
           horaD: Duration(
->>>>>>> 988a545 (Solo faltan graficos)
             hours: random.nextInt(24),
             minutes: random.nextInt(60),
           ),
@@ -111,11 +103,7 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
           RepaintBoundary(
             key: _keyGrafico,
             child: Padding(
-<<<<<<< HEAD
-              padding: const EdgeInsets.all(16.0),
-=======
               padding: const EdgeInsets.only(right: 16.0),
->>>>>>> 988a545 (Solo faltan graficos)
               child: SizedBox(
                 height: alturaGrafico,
                 child: BarChart(
@@ -160,24 +148,12 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
               ),
             ),
           ),
-<<<<<<< HEAD
-          Padding(
-            padding: EdgeInsets.all(8),
-            child: TextButton.icon(
-              onPressed: () {
-                _compartirGrafico();
-              },
-              label: Text("Descargar Gráfico"),
-              icon: Icon(Icons.download),
-            ),
-=======
           TextButton.icon(
             onPressed: () {
               _compartirGrafico();
             },
             label: Text("Descargar Gráfico"),
             icon: Icon(Icons.download),
->>>>>>> 988a545 (Solo faltan graficos)
           ),
         ],
       ),

@@ -1,13 +1,7 @@
-<<<<<<< HEAD
-import 'package:app_movil_tfg_v1/screens/screens.dart';
-import 'package:flutter/material.dart'; 
-=======
-
 import 'package:app_movil_tfg_v1/screens/screens.dart';
 import 'package:app_movil_tfg_v1/services/auth_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 
 class PrincipalScreen extends StatefulWidget {
   const PrincipalScreen({super.key});
@@ -17,11 +11,8 @@ class PrincipalScreen extends StatefulWidget {
 }
 
 class _PrincipalScreenState extends State<PrincipalScreen> {
-<<<<<<< HEAD
-=======
   final _authService = AuthService();
 
->>>>>>> 988a545 (Solo faltan graficos)
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -32,59 +23,6 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
-    final usuario = ModalRoute.of(context)!.settings.arguments as String;
-    final List<Map<String, dynamic>> menuOptions = [
-      {
-        'screen': ListaArchivosScreen(usuario: usuario),
-        'item': const BottomNavigationBarItem(
-          icon: Icon(Icons.folder),
-          label: 'Archivos',
-        ),
-        'visibleParaInvitado': true,
-      },
-      {
-        'screen': CrearArchivoScreen(usuario: usuario), 
-        'item': const BottomNavigationBarItem(
-          icon: Icon(Icons.add_circle_outline_rounded),
-          label: 'Nuevo Archivo',
-        ),
-        'visibleParaInvitado': false, 
-      },
-      {
-        'screen': AjustesScreen(usuario: usuario),
-        'item': const BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          label: 'Ajustes',
-        ),
-        'visibleParaInvitado': true,
-      },
-    ];
-
-    final opcionesFiltradas = menuOptions.where((opcion) {
-      if (usuario == "Invitado") {
-        return opcion['visibleParaInvitado'] == true;
-      }
-      
-      return true; 
-    }).toList();
-
-   
-    if (_selectedIndex >= opcionesFiltradas.length) {
-      _selectedIndex = 0;
-    }
-
-    final List<Widget> screens = opcionesFiltradas.map((e) => e['screen'] as Widget).toList();
-    final List<BottomNavigationBarItem> items = opcionesFiltradas.map((e) => e['item'] as BottomNavigationBarItem).toList();
-
-    return Scaffold( 
-      body: screens[_selectedIndex], 
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
-        items: items,
-      ),
-=======
     return StreamBuilder<User?>(
       stream: _authService.authStateChanges,
       builder: (context, snapshot) {
@@ -159,7 +97,6 @@ class _PrincipalScreenState extends State<PrincipalScreen> {
           ),
         );
       },
->>>>>>> 988a545 (Solo faltan graficos)
     );
   }
 }

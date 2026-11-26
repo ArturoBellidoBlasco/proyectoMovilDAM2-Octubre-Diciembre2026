@@ -1,13 +1,9 @@
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
 import 'package:app_movil_tfg_v1/widgets/formulario_crear_alarmas.dart';
 import 'package:app_movil_tfg_v1/widgets/formulario_editar_alarmas.dart';
-<<<<<<< HEAD
-import 'package:flutter/material.dart';
-=======
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
->>>>>>> 988a545 (Solo faltan graficos)
 
 class AlarmasScreen extends StatefulWidget {
   const AlarmasScreen({super.key});
@@ -17,51 +13,6 @@ class AlarmasScreen extends StatefulWidget {
 }
 
 class _AlarmasScreenState extends State<AlarmasScreen> {
-<<<<<<< HEAD
-  final List<AlarmaModelo> listaAlarmas = List.generate(
-    100,
-    (index) => AlarmaModelo(
-      fecha: "01/01/2000",
-      hora: Duration.zero,
-      tipo: "Entrada",
-      descripcion:
-          "Alarma número ${index + 1}: There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain",
-    ),
-  );
-
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final nombreArchivo = ModalRoute.of(context)!.settings.arguments as String;
-    //TODO: Conectar con firebase y traer las alarmas del fichero seleccionado
-    return Scaffold(
-      appBar: AppBar(title: Text("Archivo $nombreArchivo"), centerTitle: true),
-      floatingActionButton: FloatingActionButton.small(
-        onPressed: () async {
-          final resultado = await PanelFormularioCrearAlarmas.mostrar(context);
-
-          if (resultado != null) {
-            String fechaFormateada =
-                "${resultado.fecha.day.toString().padLeft(2, '0')}/${resultado.fecha.month.toString().padLeft(2, '0')}/${resultado.fecha.year}";
-
-            AlarmaModelo alarmaNueva = AlarmaModelo(
-              fecha: fechaFormateada,
-              hora: resultado.hora,
-              tipo: resultado.tipo,
-              descripcion: resultado.descripcion,
-            );
-
-            setState(() {
-              listaAlarmas.add(alarmaNueva);
-            });
-=======
   // CONTROLADOR DEL BUSCADOR
   final TextEditingController buscadorController = TextEditingController();
 
@@ -166,47 +117,20 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Error al añadir la alarma')),
             );
->>>>>>> 988a545 (Solo faltan graficos)
           }
         },
         child: const Icon(Icons.add),
       ),
-<<<<<<< HEAD
-=======
-
->>>>>>> 988a545 (Solo faltan graficos)
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(12.0),
           child: Column(
             mainAxisSize: MainAxisSize.max,
             children: [
-<<<<<<< HEAD
-=======
-              // BUSCADOR Y FILTROS
->>>>>>> 988a545 (Solo faltan graficos)
               Padding(
                 padding: const EdgeInsets.only(top: 8.0, bottom: 20.0),
                 child: Row(
                   children: [
-<<<<<<< HEAD
-                    SearchBar(
-                      onSubmitted: (value) {
-                        //TODO: buscar en la lista de alarmas
-                      },
-                      hintText: "Buscar alarma",
-                      leading: const Icon(Icons.search),
-                      constraints: BoxConstraints(
-                        maxWidth: MediaQuery.sizeOf(context).width * 0.85,
-                        minHeight: 50,
-                      ),
-                    ),
-                    const SizedBox(width: 8.0),
-                    PopupMenuButton<String>(
-                      icon: const Icon(Icons.filter_list),
-                      onSelected: (String value) {
-                        //TODO: filtrar/ordenar la lista de alarmas
-=======
                     // BUSCADOR
                     Expanded(
                       child: SearchBar(
@@ -256,7 +180,6 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                               break;
                           }
                         });
->>>>>>> 988a545 (Solo faltan graficos)
                       },
                       itemBuilder: (BuildContext context) =>
                           <PopupMenuEntry<String>>[
@@ -266,38 +189,21 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                                 children: [
                                   Icon(Icons.timer_outlined),
                                   Icon(Icons.arrow_drop_up),
-<<<<<<< HEAD
-                                  Text('Ascendente'),
-                                ],
-                              ),
-                            ),
-=======
                                   Text('Hora Ascendente'),
                                 ],
                               ),
                             ),
-
->>>>>>> 988a545 (Solo faltan graficos)
                             const PopupMenuItem<String>(
                               value: 'horaDes',
                               child: Row(
                                 children: [
                                   Icon(Icons.timer_outlined),
                                   Icon(Icons.arrow_drop_down),
-<<<<<<< HEAD
-                                  Text('Descendente'),
-                                ],
-                              ),
-                            ),
-=======
                                   Text('Hora Descendente'),
                                 ],
                               ),
                             ),
-
                             const PopupMenuDivider(),
-
->>>>>>> 988a545 (Solo faltan graficos)
                             const PopupMenuItem<String>(
                               value: 'tipoIn',
                               child: Row(
@@ -308,10 +214,6 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                                 ],
                               ),
                             ),
-<<<<<<< HEAD
-=======
-
->>>>>>> 988a545 (Solo faltan graficos)
                             const PopupMenuItem<String>(
                               value: 'tipoOut',
                               child: Row(
@@ -322,10 +224,6 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                                 ],
                               ),
                             ),
-<<<<<<< HEAD
-=======
-
->>>>>>> 988a545 (Solo faltan graficos)
                             const PopupMenuItem<String>(
                               value: 'tipoRev',
                               child: Row(
@@ -336,8 +234,6 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                                 ],
                               ),
                             ),
-<<<<<<< HEAD
-=======
 
                             const PopupMenuDivider(),
 
@@ -351,88 +247,11 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                                 ],
                               ),
                             ),
->>>>>>> 988a545 (Solo faltan graficos)
                           ],
                     ),
                   ],
                 ),
               ),
-<<<<<<< HEAD
-              Expanded(
-                child: ListView.separated(
-                  itemCount: listaAlarmas.length,
-                  separatorBuilder: (context, index) {
-                    return Divider(
-                      color: Colors.grey.shade400,
-                      thickness: 1,
-                      indent: 16,
-                      endIndent: 16,
-                    );
-                  },
-                  itemBuilder: (BuildContext context, int index) {
-                    final alarmaActual = listaAlarmas[index];
-                    return Card(
-                      color: alarmaActual.colorTarjeta,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8.0,
-                          vertical: 8.0,
-                        ),
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                IconButton(
-                                  onPressed: () async {
-                                    final resultado =
-                                        await PanelFormularioEditarAlarmas.mostrar(
-                                          context,
-                                          alarmaActual.hora.toString(),
-                                          alarmaActual.tipo,
-                                          alarmaActual.descripcion,
-                                        );
-                                    if (resultado != null) {
-                                      setState(() {
-                                        alarmaActual.hora = resultado.hora;
-                                        alarmaActual.tipo = resultado.tipo;
-                                        alarmaActual.descripcion =
-                                            resultado.descripcion;
-                                      });
-                                    }
-                                  },
-                                  icon: const Icon(Icons.edit),
-                                ),
-                                const Icon(Icons.calendar_month),
-                                const SizedBox(width: 4),
-                                Text(alarmaActual.fecha),
-                                const SizedBox(width: 12),
-                                const Icon(Icons.timer_outlined),
-                                const SizedBox(width: 4),
-                                Text(alarmaActual.horaTotal),
-                                const SizedBox(width: 12),
-                                const Icon(Icons.category_outlined),
-                                const SizedBox(width: 4),
-                                Text(alarmaActual.tipo),
-                                const SizedBox(width: 12),
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                const Icon(Icons.description_outlined),
-                                const SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    alarmaActual.descripcion,
-                                    softWrap: true,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-=======
-
               // LISTA DE ALARMAS
               Expanded(
                 child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
@@ -658,15 +477,10 @@ class _AlarmasScreenState extends State<AlarmasScreen> {
                           ),
                         );
                       },
->>>>>>> 988a545 (Solo faltan graficos)
                     );
                   },
                 ),
               ),
-<<<<<<< HEAD
-              //const SizedBox(height: 12),
-=======
->>>>>>> 988a545 (Solo faltan graficos)
             ],
           ),
         ),
