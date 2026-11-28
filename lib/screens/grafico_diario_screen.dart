@@ -36,7 +36,7 @@ class _GraficoDiarioScreenState extends State<GraficoDiarioScreen> {
     final mes = fecha.month.toString().padLeft(2, '0');
     final dia = fecha.day.toString().padLeft(2, '0');
 
-    return '${anio}${mes}${dia}AL';
+    return '$anio$mes${dia}AL';
   }
 
   // Obtener las alarmas del archivo más reciente
