@@ -21,16 +21,6 @@ Future<void> main() async {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
-  /*static ThemeData _buildTheme(Brightness brightness) {
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: Colors.blue,
-        brightness: brightness,
-      ),
-    );
-  }*/
-
   @override
   Widget build(BuildContext context) {
     final themeMode = context.select<ThemeProvider, ThemeMode>(

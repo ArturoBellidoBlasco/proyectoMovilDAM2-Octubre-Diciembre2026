@@ -33,9 +33,6 @@ class _GraficosScreenState extends State<GraficosScreen> {
       body: _screens[_selectedIndex], 
       bottomNavigationBar: BottomNavigationBar(
         type: .fixed,
-        //backgroundColor:  Color.fromARGB(255, 247, 168, 168),
-        //selectedItemColor: Colors.white,
-        //unselectedItemColor: Colors.black,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [

@@ -257,7 +257,6 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                               ),
 
                               // BOTÓN ELIMINAR
-                              // BOTÓN ELIMINAR
                               if (esUsuarioRegistrado)
                                 IconButton(
                                   onPressed: () async {

@@ -1,3 +1,4 @@
+
 import 'package:material_ui/material_ui.dart';
 
 class AlarmaModelo {
@@ -26,6 +27,23 @@ class AlarmaModelo {
     segundosString = segundosInt.toString().padLeft(2, '0');
 
     hora = "$horaString:$minutosString:$segundosString";
+  }
+
+  // Convertir datos de Firestore en AlarmaModelo
+  factory AlarmaModelo.fromMap(Map<String, dynamic> data) {
+
+    return AlarmaModelo(
+      fecha: data['Fecha'].toString(),
+
+      horaD: Duration(
+        hours: int.parse(data['Hora'].toString().split(':')[0]),
+        minutes: int.parse(data['Hora'].toString().split(':')[1]),
+        seconds: int.parse(data['Hora'].toString().split(':')[2]),
+      ),
+
+      tipo: data['Tipo'] ?? '',
+      descripcion: data['Descripción'] ?? '',
+    );
   }
 
   Color get colorTarjeta {
