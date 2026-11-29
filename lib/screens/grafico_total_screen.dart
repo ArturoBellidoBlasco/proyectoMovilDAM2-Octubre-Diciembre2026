@@ -1,14 +1,24 @@
-import 'dart:math';
-
-import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:fl_chart/fl_chart.dart';
-
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:material_ui/material_ui.dart';
+import 'package:fl_chart/fl_chart.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+
+// Resultado de la consulta de todos los años
+class ResultadoTotal {
+  final List<int> anios;
+  final List<int> cantidades;
+  final int archivosEncontrados;
+
+  ResultadoTotal({
+    required this.anios,
+    required this.cantidades,
+    required this.archivosEncontrados,
+  });
+}
 
 class GraficoTotalScreen extends StatefulWidget {
   const GraficoTotalScreen({super.key});
@@ -18,198 +28,375 @@ class GraficoTotalScreen extends StatefulWidget {
 }
 
 class _GraficoTotalScreenState extends State<GraficoTotalScreen> {
-  Random random = Random();
-
   final GlobalKey _keyGrafico = GlobalKey();
 
-  Future<void> _compartirGrafico() async {
-    try {
-      RenderRepaintBoundary? boundary =
-          _keyGrafico.currentContext?.findRenderObject()
-              as RenderRepaintBoundary?;
-      if (boundary == null) return;
-      ui.Image image = await boundary.toImage(pixelRatio: 3.0);
-      ByteData? byteData = await image.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
+  late Future<ResultadoTotal> _futureAlarmas;
 
-      if (byteData != null) {
-        Uint8List pngBytes = byteData.buffer.asUint8List();
-        final archivoCompartir = XFile.fromData(
-          pngBytes,
-          mimeType: 'image/png',
-          name: 'reporte_alarmas.png',
-        );
-        await SharePlus.instance.share(
-          ShareParams(
-            files: [archivoCompartir],
-            text: 'Mira el reporte de mis alarmas diarias.',
-          ),
-        );
-      }
-    } catch (e) {
-      //Error al generar el archivo
+  bool _modoCaptura = false;
+  bool _compartiendo = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _futureAlarmas = obtenerAlarmasTotales();
+  }
+
+  // Obtener todos los años y contar las alarmas de tipo Entrada.
+  Future<ResultadoTotal> obtenerAlarmasTotales() async {
+    final archivos = await FirebaseFirestore.instance
+        .collection('ACTLOG')
+        .get();
+
+    if (archivos.docs.isEmpty) {
+      return ResultadoTotal(anios: [], cantidades: [], archivosEncontrados: 0);
     }
+
+    // Agrupar los documentos por año.
+    final Map<int, int> conteoPorAnio = {};
+
+    // Filtrar documentos con formato yyyyMMddAL.
+    final documentosValidos = archivos.docs.where((documento) {
+      final id = documento.id;
+
+      if (id.length != 10 || !id.endsWith('AL')) {
+        return false;
+      }
+
+      final anio = int.tryParse(id.substring(0, 4));
+      final mes = int.tryParse(id.substring(4, 6));
+      final dia = int.tryParse(id.substring(6, 8));
+
+      if (anio == null || mes == null || dia == null) {
+        return false;
+      }
+
+      final fecha = DateTime(anio, mes, dia);
+
+      return fecha.year == anio && fecha.month == mes && fecha.day == dia;
+    }).toList();
+
+    // Inicializar los años encontrados, incluso si tienen cero entradas.
+    for (final documento in documentosValidos) {
+      final anio = int.parse(documento.id.substring(0, 4));
+      conteoPorAnio.putIfAbsent(anio, () => 0);
+    }
+
+    // Consultar las filas de todos los archivos en paralelo.
+    final resultados = await Future.wait(
+      documentosValidos.map((documento) async {
+        final id = documento.id;
+        final anio = int.parse(id.substring(0, 4));
+
+        final filas = await FirebaseFirestore.instance
+            .collection('ACTLOG')
+            .doc(id)
+            .collection('Filas')
+            .get();
+
+        int cantidadEntradas = 0;
+
+        for (final fila in filas.docs) {
+          final tipo = fila.data()['Tipo'];
+
+          if (tipo == 'Entrada') {
+            cantidadEntradas++;
+          }
+        }
+
+        return MapEntry(anio, cantidadEntradas);
+      }),
+    );
+
+    // Sumar las entradas de cada día a su año correspondiente.
+    for (final resultado in resultados) {
+      conteoPorAnio[resultado.key] =
+          (conteoPorAnio[resultado.key] ?? 0) + resultado.value;
+    }
+
+    // Ordenar los años de menor a mayor.
+    final anios = conteoPorAnio.keys.toList()..sort();
+
+    final cantidades = anios.map((anio) => conteoPorAnio[anio] ?? 0).toList();
+
+    return ResultadoTotal(
+      anios: anios,
+      cantidades: cantidades,
+      archivosEncontrados: documentosValidos.length,
+    );
+  }
+
+  // Generar las barras del gráfico.
+  List<BarChartGroupData> generarBarrasPorAnio(
+    List<int> anios,
+    List<int> cantidades,
+    double anchoBarra,
+  ) {
+    return List.generate(anios.length, (index) {
+      return BarChartGroupData(
+        x: index,
+        barRods: [
+          BarChartRodData(
+            toY: cantidades[index].toDouble(),
+            width: anchoBarra,
+            color: Colors.blueAccent,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ],
+      );
+    });
+  }
+
+  // Construir el gráfico.
+  Widget construirGrafico({
+    required List<int> anios,
+    required List<int> cantidades,
+    required double maxY,
+    required double anchoBarra,
+    required Color colorTexto,
+  }) {
+    return BarChart(
+      BarChartData(
+        borderData: FlBorderData(show: true),
+        minY: 0,
+        maxY: maxY,
+        alignment: BarChartAlignment.spaceAround,
+
+        gridData: FlGridData(show: true, drawVerticalLine: false),
+
+        titlesData: FlTitlesData(
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+
+          // Eje vertical.
+          leftTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              reservedSize: 50,
+              getTitlesWidget: (double value, TitleMeta meta) {
+                return SideTitleWidget(
+                  meta: meta,
+                  child: Text(
+                    value.toInt().toString(),
+                    style: TextStyle(color: colorTexto, fontSize: 10),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          // Eje horizontal: años.
+          bottomTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              reservedSize: 40,
+              interval: 1,
+              getTitlesWidget: (double value, TitleMeta meta) {
+                final index = value.toInt();
+
+                if (index < 0 || index >= anios.length) {
+                  return const SizedBox.shrink();
+                }
+
+                return SideTitleWidget(
+                  meta: meta,
+                  space: 8,
+                  child: Text(
+                    anios[index].toString(),
+                    style: TextStyle(
+                      color: colorTexto,
+                      fontWeight: FontWeight.w500,
+                      fontSize: 11,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+
+        barGroups: generarBarrasPorAnio(anios, cantidades, anchoBarra),
+      ),
+      duration: const Duration(milliseconds: 250),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    List<List<List<AlarmaModelo>>> alarmasAnuales = List.generate(
-      12,
-      (mes) => List.generate(
-        30,
-        (dia) => List.generate(
-          random.nextInt(150) + 1,
-          (index) => AlarmaModelo(
-            fecha: "${dia + 1}/${mes + 1}/${2023 + random.nextInt(4)}",
-            horaD: Duration(
-              hours: random.nextInt(24),
-              minutes: random.nextInt(60),
-            ),
-            tipo: "Entrada",
-            descripcion: "Alarma número ${random.nextInt(5) + 1}",
-          ),
-        ),
-      ),
-    );
+    final colorTexto = Theme.of(context).colorScheme.onSurface;
 
-    Map<String, int> conteoPorAnio = {};
+    final double anchoPantalla = MediaQuery.of(context).size.width - 32;
 
-    for (int mes = 0; mes < alarmasAnuales.length; mes++) {
-      List<List<AlarmaModelo>> alarmasMensuales = alarmasAnuales[mes];
+    final double alturaPantalla = MediaQuery.of(context).size.height;
 
-      for (List<AlarmaModelo> alarmasDiarias in alarmasMensuales) {
-        for (AlarmaModelo alarma in alarmasDiarias) {
-          if (alarma.tipo == "Entrada") {
-            String anio = alarma.fecha.split('/').last;
-
-            conteoPorAnio[anio] = (conteoPorAnio[anio] ?? 0) + 1;
-          }
-        }
-      }
-    }
-
-    List<String> listaAnios = conteoPorAnio.keys.toList()..sort();
-
-    double valorMaximoBarra = conteoPorAnio.isNotEmpty
-        ? conteoPorAnio.values.reduce(max).toDouble() * 1.1
-        : 10.0;
-
-    double anchoPantalla = MediaQuery.of(context).size.width - 32;
-    int totalBarras = listaAnios.length;
-    double anchoBarraDinamico = totalBarras > 0
-        ? (anchoPantalla / totalBarras) * 0.4
-        : 30.0;
-
-    if (anchoBarraDinamico > 40.0) anchoBarraDinamico = 40.0;
-    if (anchoBarraDinamico < 15.0) anchoBarraDinamico = 15.0;
-
-    double alturaPantalla = MediaQuery.of(context).size.height;
-    double alturaGrafico = alturaPantalla * 0.65;
+    final double alturaGrafico = (alturaPantalla * 0.55).clamp(280.0, 450.0);
 
     return Scaffold(
       body: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: Text(
-              "Comparativa por Años",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ),
-          RepaintBoundary(
-            key: _keyGrafico,
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: SizedBox(
-                height: alturaGrafico,
-                child: BarChart(
-                  BarChartData(
-                    borderData: FlBorderData(show: true),
-                    maxY: valorMaximoBarra,
-                    alignment: BarChartAlignment.spaceAround,
-                    titlesData: FlTitlesData(
-                      topTitles: const AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
+          SizedBox(height: 12),
+
+          // Gráfico.
+          Expanded(
+            child: FutureBuilder<ResultadoTotal>(
+              future: _futureAlarmas,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.error_outline,
+                            color: Colors.red,
+                            size: 45,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            snapshot.error.toString(),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
-                      rightTitles: const AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      bottomTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 40,
-                          getTitlesWidget: (double value, TitleMeta meta) {
-                            int index = value.toInt();
-                            if (index >= 0 && index < listaAnios.length) {
-                              return SideTitleWidget(
-                                meta: meta,
-                                child: Text(
-                                  listaAnios[index],
-                                  style: const TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 11,
-                                  ),
+                    ),
+                  );
+                }
+
+                final resultado = snapshot.data!;
+
+                final anios = resultado.anios;
+                final cantidades = resultado.cantidades;
+
+                if (anios.isEmpty) {
+                  return const Center(
+                    child: Text('No existen archivos disponibles.'),
+                  );
+                }
+
+                final double valorMaximo = cantidades
+                    .reduce((a, b) => a > b ? a : b)
+                    .toDouble();
+
+                final double maxY = valorMaximo == 0 ? 10 : valorMaximo * 1.15;
+
+                // Reservar espacio para cada año.
+                final double anchoGrafico =
+                    (anios.length * 80.0) > anchoPantalla
+                    ? anios.length * 80.0
+                    : anchoPantalla;
+
+                double anchoBarra = 24.0;
+
+                if (anchoGrafico / anios.length * 0.4 < 24) {
+                  anchoBarra = 16.0;
+                }
+
+                // Modo de captura: gráfico completo.
+                if (_modoCaptura) {
+                  final double anchoCaptura = anchoGrafico + 32;
+
+                  return SingleChildScrollView(
+                    child: OverflowBox(
+                      alignment: Alignment.topLeft,
+                      minWidth: anchoCaptura,
+                      maxWidth: anchoCaptura,
+                      minHeight: alturaGrafico + 90,
+                      maxHeight: alturaGrafico + 90,
+                      child: RepaintBoundary(
+                        key: _keyGrafico,
+                        child: Container(
+                          width: anchoCaptura,
+                          height: alturaGrafico + 90,
+                          color: Theme.of(context).scaffoldBackgroundColor,
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Text(
+                                'COMPARATIVA DE ALARMAS POR AÑOS',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: colorTexto,
                                 ),
-                              );
-                            }
-                            return const SizedBox.shrink();
-                          },
+                              ),
+
+                              const SizedBox(height: 20),
+
+                              SizedBox(
+                                width: anchoGrafico,
+                                height: alturaGrafico,
+                                child: construirGrafico(
+                                  anios: anios,
+                                  cantidades: cantidades,
+                                  maxY: maxY,
+                                  anchoBarra: anchoBarra,
+                                  colorTexto: colorTexto,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                    barGroups: generarBarrasPorAnio(
-                      conteoPorAnio,
-                      listaAnios,
-                      anchoBarraDinamico,
+                  );
+                }
+
+                // Modo normal: desplazamiento horizontal si es necesario.
+                return SingleChildScrollView(
+                  child: Container(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Text(
+                          'COMPARATIVA DE ALARMAS POR AÑOS',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: colorTexto,
+                          ),
+                        ),
+
+                        const SizedBox(height: 20),
+
+                        SizedBox(
+                          height: alturaGrafico,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: SizedBox(
+                              width: anchoGrafico,
+                              height: alturaGrafico,
+                              child: construirGrafico(
+                                anios: anios,
+                                cantidades: cantidades,
+                                maxY: maxY,
+                                anchoBarra: anchoBarra,
+                                colorTexto: colorTexto,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextButton.icon(
-              onPressed: () {
-                _compartirGrafico();
+                );
               },
-              label: const Text("Descargar Gráfico"),
-              icon: const Icon(Icons.download),
             ),
           ),
         ],
       ),
     );
-  }
-
-  List<BarChartGroupData> generarBarrasPorAnio(
-    Map<String, int> conteoPorAnio,
-    List<String> listaAnios,
-    double anchoBarra,
-  ) {
-    List<BarChartGroupData> listaBarras = [];
-
-    for (int i = 0; i < listaAnios.length; i++) {
-      String anio = listaAnios[i];
-      int cantidad = conteoPorAnio[anio] ?? 0;
-
-      listaBarras.add(
-        BarChartGroupData(
-          x: i,
-          barRods: [
-            BarChartRodData(
-              toY: cantidad.toDouble(),
-              width: anchoBarra,
-              color: Colors.blueAccent,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return listaBarras;
   }
 }

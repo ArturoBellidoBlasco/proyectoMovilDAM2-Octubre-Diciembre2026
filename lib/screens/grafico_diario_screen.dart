@@ -137,50 +137,9 @@ class _GraficoDiarioScreenState extends State<GraficoDiarioScreen> {
     }
   }
 
-  // Compartir gráfico
-  Future<void> _compartirGrafico() async {
-    try {
-      RenderRepaintBoundary? boundary =
-          _keyGrafico.currentContext?.findRenderObject()
-              as RenderRepaintBoundary?;
-
-      if (boundary == null) return;
-
-      ui.Image image = await boundary.toImage(pixelRatio: 3.0);
-
-      ByteData? byteData = await image.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
-
-      if (byteData != null) {
-        Uint8List pngBytes = byteData.buffer.asUint8List();
-
-        final archivoCompartir = XFile.fromData(
-          pngBytes,
-          mimeType: 'image/png',
-          name: 'reporte_alarmas.png',
-        );
-
-        await SharePlus.instance.share(
-          ShareParams(
-            files: [archivoCompartir],
-            text: 'Gráfico de Alarmas de la prensa.',
-          ),
-        );
-      }
-    } catch (e) {
-      debugPrint('ERROR COMPARTIENDO GRÁFICO: $e');
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton.small(
-        onPressed: _compartirGrafico,
-        child: const Icon(Icons.download),
-      ),
-
       body: Column(
         children: [
           // Selector de fecha

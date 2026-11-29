@@ -189,43 +189,6 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
         '${fecha.month.toString().padLeft(2, '0')}';
   }
 
-  // Compartir gráfico
-  Future<void> _compartirGrafico() async {
-    try {
-      final boundary = _keyGrafico.currentContext
-          ?.findRenderObject() as RenderRepaintBoundary?;
-
-      if (boundary == null) return;
-
-      final ui.Image image = await boundary.toImage(
-        pixelRatio: 3.0,
-      );
-
-      final byteData = await image.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
-
-      if (byteData != null) {
-        final Uint8List pngBytes = byteData.buffer.asUint8List();
-
-        final archivoCompartir = XFile.fromData(
-          pngBytes,
-          mimeType: 'image/png',
-          name: 'reporte_semanal.png',
-        );
-
-        await SharePlus.instance.share(
-          ShareParams(
-            files: [archivoCompartir],
-            text: 'Gráfico de Alarmas semanales de la prensa',
-          ),
-        );
-      }
-    } catch (e) {
-      debugPrint('ERROR COMPARTIENDO GRÁFICO: $e');
-    }
-  }
-
   // Generar las barras del gráfico
   List<BarChartGroupData> generarBarras(
     List<int> cantidades,
@@ -473,60 +436,12 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
                               ),
                             ),
                           ),
-
-                          const SizedBox(height: 15),
-
-                          // Resumen numérico de cada día
-                          ...List.generate(7, (index) {
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 3,
-                              ),
-
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-
-                                children: [
-                                  Text(
-                                    '${formatearDia(dias[index])} '
-                                    '(${[
-                                      'Lunes',
-                                      'Martes',
-                                      'Miércoles',
-                                      'Jueves',
-                                      'Viernes',
-                                      'Sábado',
-                                      'Domingo',
-                                    ][index]})',
-                                  ),
-
-                                  Text(
-                                    '${cantidades[index]} alarmas',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }),
                         ],
                       ),
                     ),
                   ),
                 );
               },
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(8),
-
-            child: TextButton.icon(
-              onPressed: _compartirGrafico,
-              label: const Text('Descargar gráfico'),
-              icon: const Icon(Icons.download),
             ),
           ),
         ],
