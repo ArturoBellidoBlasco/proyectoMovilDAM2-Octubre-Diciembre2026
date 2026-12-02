@@ -15,6 +15,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  //Controladores de los formularios
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passController = TextEditingController();
   final _formkey = GlobalKey<FormState>();
@@ -28,6 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  //Inicio de sesión con usuario registrado
   Future<bool> _signIn() async {
     if (!_formkey.currentState!.validate()) return false;
 
@@ -39,7 +41,7 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passController.text,
       );
 
-      // Recuperar la preferencia del usuario registrado
+      // Recuperar la preferencia de tema del usuario registrado
       await context.read<ThemeProvider>().cargarPreferencia();
 
       return true;
@@ -61,13 +63,14 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  //Inicio de sesión para usuario anónimo
   Future<bool> _signInAnonymous() async {
     setState(() => _isLoading = true);
 
     try {
       await _authService.iniciarSesionAnonima();
 
-      // Los usuarios invitados utilizan el modo claro
+      // Los usuarios invitados utilizan el modo claro por defecto
       await context.read<ThemeProvider>().cargarPreferencia();
 
       return true;

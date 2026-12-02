@@ -1,6 +1,8 @@
 import 'package:app_movil_tfg_v1/screens/screens.dart';
 import 'package:material_ui/material_ui.dart';
 
+///Pantalla intermedia para crear el botombar
+
 class GraficosScreen extends StatefulWidget {
   const GraficosScreen({super.key});
 

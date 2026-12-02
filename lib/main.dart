@@ -7,10 +7,12 @@ import 'package:provider/provider.dart';
 import 'screens/screens.dart';
 
 Future<void> main() async {
+  //Aseguro de forma asincrona que la conexion con firebase se ha realizado correctamente
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(
+    //Inicializo el provider del tema de la app
     ChangeNotifierProvider(
       create: (_) => ThemeProvider(),
       child: const MainApp(),
@@ -23,13 +25,17 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //Obtengo el contexto del provider
     final themeMode = context.select<ThemeProvider, ThemeMode>(
       (provider) => provider.themeMode,
     );
 
     return MaterialApp(
+      //Desactivo la bandera de debug
       debugShowCheckedModeBanner: false,
+      //Titulo de la app
       title: 'Visualización de Alarmas Prensa',
+      //Rutas de las pantallas de la app
       routes: {
         '/': (context) => const LoginScreen(),
         'login': (context) => const LoginScreen(),
@@ -38,6 +44,7 @@ class MainApp extends StatelessWidget {
         'graficos': (context) => const GraficosScreen(),
       },
 
+      //Defino los colores de los elementos en los temas de la app
       theme: ThemeData(
         useMaterial3: true,
 

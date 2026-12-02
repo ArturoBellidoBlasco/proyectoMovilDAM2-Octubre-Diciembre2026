@@ -56,6 +56,7 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
     super.dispose();
   }
 
+  //Mensaje de confirmar eliminación del archivo
   Future<void> confirmarEliminacion(BuildContext context, String id) async {
     final confirmar = await showDialog<bool>(
       context: context,
@@ -106,7 +107,7 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // BUSCADOR Y ORDENACIÓN
+          //Barra de busqueda 
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
@@ -125,7 +126,7 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                   ),
                 ),
 
-                // MENÚ DE ORDENACIÓN
+                //Menú de ordenación
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.filter_list),
                   tooltip: 'Ordenar por fecha',
@@ -164,7 +165,7 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
             ),
           ),
 
-          // LISTA DE ARCHIVOS
+          //Lista de archivos
           Expanded(
             child: FutureBuilder<List<String>>(
               future: archivosFuture,
@@ -184,19 +185,19 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                   );
                 }
 
-                // Lista vacía
+                //Lista vacía
                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
                   return const Center(
                     child: Text("No hay archivos disponibles"),
                   );
                 }
 
-                // FILTRAR ARCHIVOS
+                //Filtro de archivos por nombre
                 final archivos = snapshot.data!
                     .where((nombre) => nombre.toLowerCase().contains(filtro))
                     .toList();
 
-                // ORDENAR POR FECHA
+                //Ordenación por fecha
                 archivos.sort((a, b) {
                   final fechaA = obtenerFecha(a);
                   final fechaB = obtenerFecha(b);
@@ -206,14 +207,14 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                       : fechaA.compareTo(fechaB);
                 });
 
-                // Ningún resultado de búsqueda
+                //Ningún resultado de búsqueda
                 if (archivos.isEmpty) {
                   return const Center(
                     child: Text("No se encontraron archivos"),
                   );
                 }
 
-                // GRID DE ARCHIVOS
+                //Lista de archivos
                 return GridView.builder(
                   padding: const EdgeInsets.all(16),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -256,7 +257,7 @@ class _ListaArchivosScreenState extends State<ListaArchivosScreen> {
                                 ),
                               ),
 
-                              // BOTÓN ELIMINAR
+                              //Boton de borrar archivo
                               if (esUsuarioRegistrado)
                                 IconButton(
                                   onPressed: () async {

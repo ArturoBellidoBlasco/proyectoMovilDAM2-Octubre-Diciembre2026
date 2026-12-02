@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+/// MENU POPUP QUE APARECE AL CREAR UN ARCHIVO
+
 class FormularioArchivoResultado {
   final String nombre;
 

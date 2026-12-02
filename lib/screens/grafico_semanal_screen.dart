@@ -1,15 +1,11 @@
 
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:flutter/rendering.dart';
 
-// Datos que utilizaremos para representar la semana
+// Datos que utilizo para representar la semana
 class ResultadoSemana {
   final List<DateTime> dias;
   final List<int> cantidades;
@@ -325,119 +321,115 @@ class _GraficoSemanalScreenState extends State<GraficoSemanalScreen> {
                     : valorMaximo * 1.15;
 
                 return SingleChildScrollView(
-                  child: RepaintBoundary(
-                    key: _keyGrafico,
-
-                    child: Container(
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                      padding: const EdgeInsets.all(16),
-
-                      child: Column(
-                        children: [
-                          const Text(
-                            'ALARMAS DE ENTRADA POR DÍA',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
+                  child: Container(
+                    color: Theme.of(context).scaffoldBackgroundColor,
+                    padding: const EdgeInsets.all(16),
+                  
+                    child: Column(
+                      children: [
+                        const Text(
+                          'ALARMAS DE ENTRADA POR DÍA',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
-
-                          const SizedBox(height: 5),
-
-                          Text(
-                            '${formatearFecha(lunes)} - '
-                            '${formatearFecha(domingo)}',
-                            style: const TextStyle(
-                              fontSize: 13,
-                            ),
+                        ),
+                  
+                        const SizedBox(height: 5),
+                  
+                        Text(
+                          '${formatearFecha(lunes)} - '
+                          '${formatearFecha(domingo)}',
+                          style: const TextStyle(
+                            fontSize: 13,
                           ),
-
-                          const SizedBox(height: 20),
-
-                          SizedBox(
-                            height: 350,
-
-                            child: BarChart(
-                              BarChartData(
-                                borderData: FlBorderData(show: true),
-
-                                maxY: maxY,
-
-                                minY: 0,
-
-                                gridData: FlGridData(
-                                  show: true,
-                                  drawVerticalLine: false,
-                                ),
-
-                                titlesData: FlTitlesData(
-                                  topTitles: const AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: false,
-                                    ),
-                                  ),
-
-                                  rightTitles: const AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: false,
-                                    ),
-                                  ),
-
-                                  leftTitles: AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: true,
-                                      reservedSize: 35,
-                                    ),
-                                  ),
-
-                                  bottomTitles: AxisTitles(
-                                    sideTitles: SideTitles(
-                                      showTitles: true,
-                                      reservedSize: 40,
-
-                                      getTitlesWidget: (
-                                        double value,
-                                        TitleMeta meta,
-                                      ) {
-                                        final index = value.toInt();
-
-                                        if (index >= 0 &&
-                                            index < dias.length) {
-                                          const nombresDias = [
-                                            'Lun',
-                                            'Mar',
-                                            'Mié',
-                                            'Jue',
-                                            'Vie',
-                                            'Sáb',
-                                            'Dom',
-                                          ];
-
-                                          return SideTitleWidget(
-                                            meta: meta,
-
-                                            child: Text(
-                                              nombresDias[index],
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 11,
-                                              ),
-                                            ),
-                                          );
-                                        }
-
-                                        return const SizedBox.shrink();
-                                      },
-                                    ),
-                                  ),
-                                ),
-
-                                barGroups: generarBarras(cantidades),
+                        ),
+                  
+                        const SizedBox(height: 20),
+                  
+                        SizedBox(
+                          height: 350,
+                  
+                          child: BarChart(
+                            BarChartData(
+                              borderData: FlBorderData(show: true),
+                  
+                              maxY: maxY,
+                  
+                              minY: 0,
+                  
+                              gridData: FlGridData(
+                                show: true,
+                                drawVerticalLine: false,
                               ),
+                  
+                              titlesData: FlTitlesData(
+                                topTitles: const AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: false,
+                                  ),
+                                ),
+                  
+                                rightTitles: const AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: false,
+                                  ),
+                                ),
+                  
+                                leftTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 35,
+                                  ),
+                                ),
+                  
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 40,
+                  
+                                    getTitlesWidget: (
+                                      double value,
+                                      TitleMeta meta,
+                                    ) {
+                                      final index = value.toInt();
+                  
+                                      if (index >= 0 &&
+                                          index < dias.length) {
+                                        const nombresDias = [
+                                          'Lun',
+                                          'Mar',
+                                          'Mié',
+                                          'Jue',
+                                          'Vie',
+                                          'Sáb',
+                                          'Dom',
+                                        ];
+                  
+                                        return SideTitleWidget(
+                                          meta: meta,
+                  
+                                          child: Text(
+                                            nombresDias[index],
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 11,
+                                            ),
+                                          ),
+                                        );
+                                      }
+                  
+                                      return const SizedBox.shrink();
+                                    },
+                                  ),
+                                ),
+                              ),
+                  
+                              barGroups: generarBarras(cantidades),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 );

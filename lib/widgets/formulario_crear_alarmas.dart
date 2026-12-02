@@ -1,6 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+/// MENU POPUP QUE APARECE AL CREAR UNA ALARMA
 
+//Modelo de datos del formulario
 class FormularioCrearAlarmas {
   final DateTime fecha;
   final Duration hora;
@@ -47,17 +49,18 @@ class _FormularioCrearAlarmasDialogState
 
   String tipoSeleccionado = 'Entrada';
 
+  //Al iniciar se ponen datos por defecto
   @override
   void initState() {
     super.initState();
 
     descController = TextEditingController();
 
-    fechaSeleccionada = DateTime.now();
+    fechaSeleccionada = DateTime.now();//Fecha actual
 
-    final ahora = TimeOfDay.now();
+    final ahora = TimeOfDay.now();//Hora actual
 
-    horaSeleccionada = Duration(
+    horaSeleccionada = Duration(//Formateo de la hora actual
       hours: ahora.hour,
       minutes: ahora.minute,
     );
@@ -66,7 +69,6 @@ class _FormularioCrearAlarmasDialogState
   @override
   void dispose() {
     descController.dispose();
-
     super.dispose();
   }
 
@@ -221,6 +223,7 @@ class _FormularioCrearAlarmasDialogState
     );
   }
 
+  //Guardar la alarma creada en la lista de la pantalla padre
   void guardarFormulario() {
     if (descController.text.trim().isNotEmpty) {
 

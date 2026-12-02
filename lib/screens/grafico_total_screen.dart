@@ -28,12 +28,8 @@ class GraficoTotalScreen extends StatefulWidget {
 }
 
 class _GraficoTotalScreenState extends State<GraficoTotalScreen> {
-  final GlobalKey _keyGrafico = GlobalKey();
 
   late Future<ResultadoTotal> _futureAlarmas;
-
-  bool _modoCaptura = false;
-  bool _compartiendo = false;
 
   @override
   void initState() {
@@ -301,58 +297,7 @@ class _GraficoTotalScreenState extends State<GraficoTotalScreen> {
                   anchoBarra = 16.0;
                 }
 
-                // Modo de captura: gráfico completo.
-                if (_modoCaptura) {
-                  final double anchoCaptura = anchoGrafico + 32;
-
-                  return SingleChildScrollView(
-                    child: OverflowBox(
-                      alignment: Alignment.topLeft,
-                      minWidth: anchoCaptura,
-                      maxWidth: anchoCaptura,
-                      minHeight: alturaGrafico + 90,
-                      maxHeight: alturaGrafico + 90,
-                      child: RepaintBoundary(
-                        key: _keyGrafico,
-                        child: Container(
-                          width: anchoCaptura,
-                          height: alturaGrafico + 90,
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            children: [
-                              Text(
-                                'COMPARATIVA DE ALARMAS POR AÑOS',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: colorTexto,
-                                ),
-                              ),
-
-                              const SizedBox(height: 20),
-
-                              SizedBox(
-                                width: anchoGrafico,
-                                height: alturaGrafico,
-                                child: construirGrafico(
-                                  anios: anios,
-                                  cantidades: cantidades,
-                                  maxY: maxY,
-                                  anchoBarra: anchoBarra,
-                                  colorTexto: colorTexto,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }
-
-                // Modo normal: desplazamiento horizontal si es necesario.
+                // Vista con desplazamiento horizontal
                 return SingleChildScrollView(
                   child: Container(
                     color: Theme.of(context).scaffoldBackgroundColor,

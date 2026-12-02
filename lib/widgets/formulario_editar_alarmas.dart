@@ -1,6 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// MENU POPUP QUE APARECE AL EDITAR UNA ALARMA
+
+//Modelo de datos del formulario
 class FormularioEditarAlarmasResultado {
   final Duration hora;
   final String tipo;
@@ -55,6 +58,7 @@ class _FormularioEditarAlarmasDialogState
   late String tipoSeleccionado;
   late TextEditingController descController;
 
+  //Al abrir el panel se cargan los datos que ya tenia la alarma que se va a editar
   @override
   void initState() {
     super.initState();
@@ -93,7 +97,7 @@ class _FormularioEditarAlarmasDialogState
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              SizedBox(//Seleccion de hora
                 height: 150,
                 child: CupertinoTimerPicker(
                   mode: CupertinoTimerPickerMode.hms,
@@ -113,7 +117,7 @@ class _FormularioEditarAlarmasDialogState
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-
+              //Menú de selección de tipo
               DropdownButtonFormField<String>(
                 initialValue: tipoSeleccionado,
                 hint: const Text('Selecciona una opción'),
@@ -146,7 +150,6 @@ class _FormularioEditarAlarmasDialogState
                   }
                 },
               ),
-
               const SizedBox(height: 16),
 
               const Text(
@@ -154,7 +157,7 @@ class _FormularioEditarAlarmasDialogState
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
-
+              //Campo de texto para editar la descripcion
               TextField(
                 controller: descController,
                 maxLines: 2,
@@ -167,11 +170,11 @@ class _FormularioEditarAlarmasDialogState
         ),
       ),
       actions: [
-        TextButton(
+        TextButton(//Boton cancelar
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('Cancelar'),
         ),
-        FilledButton(
+        FilledButton(//Boton guardar
           onPressed: () {
             final descripcion = descController.text.trim();
 
@@ -183,7 +186,7 @@ class _FormularioEditarAlarmasDialogState
                   descripcion: descripcion,
                 ),
               );
-            } else {
+            } else {//En caso de que la descripción esté vacia se muestra un mensaje
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text(

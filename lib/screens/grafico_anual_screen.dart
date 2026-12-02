@@ -1,12 +1,8 @@
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:flutter/rendering.dart';
 
 // Resultado de la consulta anual
 class ResultadoAnual {
@@ -29,8 +25,6 @@ class _GraficoAnualScreenState extends State<GraficoAnualScreen> {
   late Future<ResultadoAnual> _futureAlarmas;
 
   int _anioSeleccionado = DateTime.now().year;
-
-  bool _compartiendo = false;
 
   // Nombres de los meses
   final List<String> mesesDelAnio = [
@@ -321,7 +315,7 @@ class _GraficoAnualScreenState extends State<GraficoAnualScreen> {
                 ),
 
                 IconButton(
-                  onPressed: _compartiendo ? null : seleccionarAnio,
+                  onPressed: seleccionarAnio,
                   icon: const Icon(Icons.calendar_month),
                   tooltip: 'Seleccionar año',
                 ),

@@ -1,12 +1,8 @@
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:app_movil_tfg_v1/model/alarma_modelo.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:flutter/rendering.dart';
 
 // Resultado de la consulta mensual
 class ResultadoMes {
@@ -29,14 +25,10 @@ class GraficoMensualScreen extends StatefulWidget {
 }
 
 class _GraficoMensualScreenState extends State<GraficoMensualScreen> {
-  final GlobalKey _keyGrafico = GlobalKey();
 
   late Future<ResultadoMes> _futureAlarmas;
 
   DateTime _fechaSeleccionada = DateTime.now();
-
-  bool _modoCaptura = false;
-  bool _compartiendo = false;
 
   @override
   void initState() {
@@ -362,7 +354,7 @@ class _GraficoMensualScreenState extends State<GraficoMensualScreen> {
                   ],
                 ),
                 IconButton(
-                  onPressed: _compartiendo ? null : seleccionarFecha,
+                  onPressed: seleccionarFecha,
                   icon: const Icon(Icons.calendar_month),
                   tooltip: 'Seleccionar mes',
                 ),
@@ -454,58 +446,6 @@ class _GraficoMensualScreenState extends State<GraficoMensualScreen> {
                   anchoBarraDinamico = 6;
                 }
 
-                // MODO CAPTURA
-                if (_modoCaptura) {
-                  final double anchoCaptura = anchoGrafico + 32;
-
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      OverflowBox(
-                        alignment: Alignment.topLeft,
-                        minWidth: anchoCaptura,
-                        maxWidth: anchoCaptura,
-                        minHeight: 430,
-                        maxHeight: 430,
-                        child: RepaintBoundary(
-                          key: _keyGrafico,
-                          child: Container(
-                            width: anchoCaptura,
-                            height: 430,
-                            color: Theme.of(context).scaffoldBackgroundColor,
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Text(
-                                  'ALARMAS DE ENTRADA - $mes $anio',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: colorTexto,
-                                  ),
-                                ),
-                                const SizedBox(height: 20),
-                                SizedBox(
-                                  width: anchoGrafico,
-                                  child: construirGraficoCompleto(
-                                    dias: dias,
-                                    cantidades: cantidades,
-                                    maxY: maxY,
-                                    anchoBarraDinamico: anchoBarraDinamico,
-                                    colorTexto: colorTexto,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                }
-
-                // MODO NORMAL
                 return SingleChildScrollView(
                   child: Container(
                     color: Theme.of(context).scaffoldBackgroundColor,
